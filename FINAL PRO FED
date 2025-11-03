@@ -1,0 +1,33 @@
+function getCareer(score) {
+    if (score <= 4)
+      return { title: "Arts & Creativity", desc: "You are imaginative and expressive. Try design, writing, animation, or media careers!" };
+    if (score <= 8)
+      return { title: "Social & Helping", desc: "You care about others! Careers like teacher, counselor, psychologist or HR may suit you." };
+    if (score <= 11)
+      return { title: "Analytical & Technical", desc: "You are logical and problem-solving oriented. Explore IT, data science, or engineering fields." };
+    return { title: "Business & Leadership", desc: "You have strong organization and communication skills. Try management, marketing, or entrepreneurship!" };
+  }
+
+  function showResult(career) {
+    document.getElementById("test-section").classList.add("hidden");
+    document.getElementById("result-section").classList.remove("hidden");
+
+    const box = document.getElementById("result-box");
+    const name = localStorage.getItem("studentName");
+
+    box.innerHTML = `
+      <div class="career-box">
+        <h3>Hi ${name}! 🌼</h3>
+        <p><b>Recommended Path:</b> ${career.title}</p>
+        <p>${career.desc}</p>
+      </div>
+    `;
+  }
+
+  function restart() {
+    document.getElementById("result-section").classList.add("hidden");
+    document.getElementById("login-section").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
